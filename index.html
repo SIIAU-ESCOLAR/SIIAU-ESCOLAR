@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SIIAU - Sistema Integral de Información y Administración Universitaria</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+/* ================= PANTALLA 1: LOGIN SIIAU ================= */
+#pantalla-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+.login-top-udg {
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+}
+.login-udg-texto .uni {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  color: #1c3d6e;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.login-udg-texto .red {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  color: #555;
+}
+.login-barra-azul {
+  background: linear-gradient(to bottom, #0b4a87, #063463);
+  color: white;
+  padding: 10px 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.login-barra-azul .siglas {
+  font-weight: bold;
+  font-size: 19px;
+}
+.login-banner {
+  height: 95px;
+  background: linear-gradient(90deg, #e5eef5 0%, #7da7c7 35%, #12619c 65%, #083b66 100%);
+  border-bottom: 3px solid #d9e2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.login-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 55px;
+}
+.login-box {
+  width: 330px;
+  border: 1px solid #d4d4d4;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  background: #fff;
+}
+.login-box-header {
+  background: linear-gradient(to bottom, #f9f9f9, #ececec);
+  border-bottom: 1px solid #d4d4d4;
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+  color: #333;
+  font-size: 13px;
+}
+.login-box-body {
+  padding: 15px 20px;
+}
+.login-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.login-row label {
+  width: 95px;
+  text-align: right;
+  padding-right: 10px;
+  font-size: 12px;
+  color: #333;
+}
+.login-row input {
+  flex: 1;
+  padding: 4px 6px;
+  border: 1px solid #b5b5b5;
+  border-radius: 2px;
+  font-size: 12px;
+}
+.login-box-footer {
+  border-top: 1px solid #e5e5e5;
+  padding: 10px 15px;
+  background: #fafafa;
+}
+.btn-login {
+  background: linear-gradient(to bottom, #2c88d9, #1b6cb5);
+  color: white;
+  border: 1px solid #165a96;
+  padding: 5px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.btn-login:hover {
+  background: #165a96;
+}
+.login-error {
+  color: #c00;
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: center;
+  display: none;
+}
+.login-legal {
+  margin-top: 35px;
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  line-height: 1.6;
+}
+.login-legal a {
+  color: #2c6cb0;
+  text-decoration: none;
+}
+
+/* ================= PANTALLA 2: PORTAL ESCOLAR SIIAU ================= */
+#pantalla-sistema {
+  display: none;
+}
+
+/* ENCABEZADO SUPERIOR SIN IMAGEN */
+.header {
+  width: 100%;
+  height: 106px;
+  display: flex;
+  background: #677d99;
+  color: white;
+  overflow: hidden;
+}
+.header-left-space {
+  width: 33%;
+  background: #677d99;
+  flex-shrink: 0;
+}
+.header-right-content {
+  flex: 1;
+  background: #677d99;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 20px;
+}
+.header-right-content h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 0.95;
+}
+.header-right-content .sub {
+  font-size: 11.5px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+  border-bottom: 1px solid rgba(255,255,255,0.55);
+  padding: 4px 12px 3px 0;
+  margin-bottom: 4px;
+  width: fit-content;
+}
+.header-right-content h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+/* CONTENIDO */
+.container {
+  display: flex;
+}
+
+/* MENÚ LATERAL */
+.menu {
+  width: 185px;
+  background: #c7d3e0;
+  min-height: 850px;
+  border-right: 1px solid #999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.menu-top {
+  padding: 8px 8px 0 8px;
+}
+.menu-modulo-titulo {
+  color: #b30000;
+  font-weight: bold;
+  font-size: 17px;
+  margin: 4px 0 8px 2px;
+}
+.menu-alumnos-titulo {
+  color: #000000;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 4px 0 8px 2px;
+  cursor: pointer;
+}
+.menu-item-carpeta {
+  color: #1a2ba5;
+  font-size: 14px;
+  margin: 6px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.menu-item-carpeta:hover {
+  text-decoration: underline;
+}
+.menu-carpeta-abierta-titulo {
+  color: #1a2ba5;
+  font-size: 16px;
+  margin: 6px 0 8px 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.menu-carpeta-abierta-titulo:hover {
+  text-decoration: underline;
+}
+.menu-sublista {
+  list-style: none;
+  padding-left: 6px;
+  margin: 0;
+}
+.menu-sublista li {
+  margin: 7px 0;
+  cursor: pointer;
+  color: #000;
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.25;
+}
+.menu-sublista li:hover {
+  color: #003c8f;
+  text-decoration: underline;
+}
+.triangulo-verde {
+  color: #8da624;
+  font-size: 10px;
+  margin-top: 2px;
+}
+.triangulo-negro {
+  color: #000;
+  font-size: 10px;
+}
+.menu-directos {
+  list-style: none;
+  padding-left: 2px;
+  margin: 4px 0;
+}
+.menu-directos li {
+  margin: 6px 0;
+  cursor: pointer;
+  color: #000;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.menu-directos li:hover {
+  text-decoration: underline;
+}
+.menu-modulos-lista {
+  list-style: none;
+  padding-left: 2px;
+  margin: 0;
+}
+.menu-modulos-lista li {
+  margin: 7px 0;
+  cursor: pointer;
+  color: #000;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.menu-modulos-lista li:hover {
+  text-decoration: underline;
+  color: #003c8f;
+}
+.menu li.activo-item span.texto-link {
+  background: #1b263b;
+  color: white;
+  border: 1px dotted #fff;
+  padding: 1px 4px;
+}
+.carrera {
+  margin: 14px 2px;
+  font-size: 12px;
+}
+.carrera select {
+  font-size: 12px;
+  font-weight: bold;
+  color: #002699;
+}
+.footer-menu {
+  border-top: 3px solid black;
+  padding: 6px 8px;
+  font-weight: bold;
+  font-size: 12px;
+}
+.footer-menu span {
+  cursor: pointer;
+}
+.footer-menu span:hover {
+  text-decoration: underline;
+}
+.footer-menu-modulo {
+  border-top: 3px solid black;
+  font-size: 12px;
+  font-weight: bold;
+}
+.footer-menu-modulo div {
+  padding: 5px 8px;
+  border-bottom: 2px solid black;
+  cursor: pointer;
+}
+.footer-menu-modulo div:hover {
+  background: #b5c4d4;
+}
+
+/* ZONA CENTRAL */
+.main {
+  flex: 1;
+  padding: 20px 30px;
+  background: #ffffff;
+}
+
+/* AVISOS */
+.avisos-wrapper {
+  max-width: 480px;
+  margin: 10px auto;
+}
+.ayuda-link {
+  text-align: right;
+  color: #d60000;
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.avisos-para {
+  color: #002699;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.avisos-nombre {
+  background: #f7df8b;
+  border: 1px solid #c9b05d;
+  color: #002699;
+  font-weight: bold;
+  padding: 4px 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.tabla-avisos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.tabla-avisos th {
+  background: #00007a;
+  color: white;
+  text-align: center;
+  padding: 4px;
+  font-size: 13px;
+}
+.tabla-avisos td {
+  border: 1px solid #999;
+  background: #e6e6e6;
+  padding: 6px 8px;
+  color: #002699;
+}
+.avisos-nota {
+  color: #002699;
+  font-size: 13px;
+  margin: 6px 0 12px 0;
+}
+.avisos-leyenda {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 12px;
+  color: #002699;
+  margin-bottom: 12px;
+}
+.cuadro-azul {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: #cfe2f7;
+  border: 1px solid #8ca3c2;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.cuadro-gris {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: #e6e6e6;
+  border: 1px solid #999;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* ESTILOS GENERALES DE TABLAS */
+.titulo-pagina {
+  color: #004c98;
+  font-size: 24px;
+  margin: 0 0 10px 0;
+}
+.titulo-alumnos {
+  color: #002699;
+  font-size: 22px;
+  text-align: center;
+  margin: 5px 0 18px 0;
+}
+.aviso-carrera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1a66cc;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+.icono-campana {
+  background: #4a89dc;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.titulo-kardex {
+  text-align: center;
+  margin-bottom: 15px;
+}
+.subtitulo-azul {
+  color: #004c98;
+  margin: 0 0 15px 0;
+  font-size: 14px;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.tabla td,
+.tabla th {
+  border: 1px solid #c1c1c1;
+  padding: 5px 7px;
+}
+.titulo-tabla {
+  background: #004c98;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+}
+.campo-label {
+  background: #efefef;
+  color: #004c98;
+  font-weight: bold;
+}
+.campo-valor {
+  color: #004c98;
+}
+th {
+  background: #e8e8e8;
+  color: #003c8f;
+  text-align: left;
+}
+.link-siiau {
+  color: #003c8f;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.reprobada {
+  color: #d60000;
+}
+.aprobada {
+  color: #004c98;
+}
+.num-der {
+  text-align: right;
+  color: #004c98;
+}
+.promedio {
+  width: 240px;
+  margin: auto;
+  margin-top: 30px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.promedio td {
+  border: 1px solid #8ca3c2;
+  padding: 6px 10px;
+}
+.promedio .titulo {
+  background: #efefef;
+  color: #004c98;
+  font-weight: bold;
+  text-align: left;
+}
+.promedio .valor {
+  color: #004c98;
+  text-align: right;
+}
+.promedio-unico {
+  width: 150px;
+  margin: 28px auto 0 auto;
+  border-collapse: collapse;
+}
+.promedio-unico td {
+  border: 1px solid #8ca3c2;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 15px;
+}
+.promedio-unico .titulo {
+  background: #efefef;
+  color: #004c98;
+  font-weight: bold;
+}
+.promedio-unico .valor {
+  background: #ffffff;
+  color: #004c98;
+  font-weight: bold;
+}
+.nota {
+  margin-top: 12px;
+  color: #004c98;
+  font-size: 12px;
+}
+.btn-siiau {
+  background: #5b7db5;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.btn-siiau:hover {
+  background: #47679c;
+}
+.footer-pagina {
+  margin-top: 35px;
+  border-top: 1px solid #ccc;
+  padding-top: 8px;
+  font-size: 11px;
+}
+.footer-pagina .udg {
+  color: #b30000;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+.footer-pagina .fecha {
+  color: #004c98;
+}
+@media print {
+  .menu, .header {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= FILTRO 1: INICIO DE SESIÓN ================= -->
+<div id="pantalla-login">
+  <div class="login-top-udg">
+    <div class="login-udg-texto">
+      <div class="uni">UNIVERSIDAD DE GUADALAJARA</div>
+      <div class="red">Red Universitaria de Jalisco</div>
+    </div>
+  </div>
+  <div class="login-barra-azul">
+    <span class="siglas">SIIAU</span>
+    <span>|</span>
+    <span>Sistema Integral de Información y Administración Universitaria</span>
+  </div>
+  <div class="login-banner">
+    RED UNIVERSITARIA DE JALISCO SERVICIOS ESCOLARES EN LÍNEA
+  </div>
+  <div class="login-centro">
+    <form class="login-box" onsubmit="validarLogin(event)">
+      <div class="login-box-header">Ingreso</div>
+      <div class="login-box-body">
+        <div class="login-row">
+          <label for="input-usuario">Usuario: *</label>
+          <input type="text" id="input-usuario" autocomplete="off" required>
+        </div>
+        <div class="login-row">
+          <label for="input-password">Contraseña: *</label>
+          <input type="password" id="input-password" required>
+        </div>
+        <div id="login-error" class="login-error">Usuario o contraseña incorrectos.</div>
+      </div>
+      <div class="login-box-footer">
+        <button type="submit" class="btn-login">Aceptar</button>
+      </div>
+    </form>
+    <div class="login-legal">
+      <div><a href="#" onclick="return false;">Políticas de uso y privacidad</a></div>
+      <div>Derechos reservados ©2015. Universidad de Guadalajara.</div>
+      <div>Aplicación: v2.0.2 Librería v2.0.0 Core: v2.0.1 Core URL: mw6.siiau.udg.mx</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PORTAL SIIAU (FILTROS 2, 3, 4 Y VISTAS) ================= -->
+<div id="pantalla-sistema">
+  <!-- ENCABEZADO SUPERIOR SIN IMAGEN -->
+  <div class="header">
+    <div class="header-left-space"></div>
+    <div class="header-right-content">
+      <h1>SIIAU</h1>
+      <div class="sub">SISTEMA INTEGRAL DE INFORMACIÓN Y ADMINISTRACIÓN UNIVERSITARIA</div>
+      <h3>MÓDULO ESCOLAR</h3>
+    </div>
+  </div>
+  <div class="container">
+    <div class="menu" id="menu-lateral"></div>
+    <div class="main" id="contenido"></div>
+  </div>
+</div>
+
+<script>
+let carreraActual = 'BGC-2021-B';
+let carpetaActual = null;
+let subtemaActual = null;
+
+/* ================= VALIDACIÓN DE LOGIN ================= */
+function validarLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById('input-usuario').value.trim();
+  const pass = document.getElementById('input-password').value.trim();
+  const errorDiv = document.getElementById('login-error');
+  if (user === '221661422' && pass === 'V25110606c') {
+    errorDiv.style.display = 'none';
+    document.getElementById('pantalla-login').style.display = 'none';
+    document.getElementById('pantalla-sistema').style.display = 'block';
+    irAModulos();
+  } else {
+    errorDiv.style.display = 'block';
+  }
+}
+
+function cerrarSesion() {
+  document.getElementById('input-usuario').value = '';
+  document.getElementById('input-password').value = '';
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('pantalla-sistema').style.display = 'none';
+  document.getElementById('pantalla-login').style.display = 'flex';
+}
+
+/* ================= FILTRO 2: PANTALLA DE MÓDULOS + AVISOS ================= */
+function irAModulos() {
+  carpetaActual = null;
+  subtemaActual = null;
+  document.getElementById('menu-lateral').innerHTML = `
+    <div class="menu-top">
+      <div class="menu-modulo-titulo">MODULO</div>
+      <ul class="menu-modulos-lista">
+        <li onclick="alert('Módulo ALUMNOS SEMS finalizado. Selecciona ALUMNOS.')">
+          <span class="triangulo-negro">&#9658;</span> ALUMNOS SEMS
+        </li>
+        <li onclick="abrirMenuAlumnos()">
+          <span class="triangulo-negro">&#9658;</span> ALUMNOS
+        </li>
+      </ul>
+    </div>
+    <div class="footer-menu-modulo">
+      <div onclick="irAModulos()">PORTAL-SIIAU</div>
+      <div onclick="cerrarSesion()">SALIR</div>
+    </div>
+  `;
+  mostrarAvisos();
+}
+
+function mostrarAvisos() {
+  document.getElementById('contenido').innerHTML = `
+    <div class="avisos-wrapper">
+      <div class="ayuda-link">AYUDA</div>
+      <div class="avisos-para">AVISOS PARA:</div>
+      <div class="avisos-nombre">OMAR AXAYACATL VENEGAS CALDERON</div>
+      <table class="tabla-avisos">
+        <tr>
+          <th colspan="2">AVISOS</th>
+        </tr>
+        <tr>
+          <td style="width:24px; text-align:center;"><input type="checkbox"></td>
+          <td><a href="#" onclick="alert('Encuesta de evaluación docente 2026B.'); return false;" style="color:#002699; text-decoration:none;">ENCUESTA EVALUACION A PROFESORES 2026"B"</a></td>
+        </tr>
+      </table>
+      <div class="avisos-nota">Para leer el aviso da un click en él.</div>
+      <div class="avisos-leyenda">
+        <div><span class="cuadro-azul"></span>Avisos por leer</div>
+        <div><span class="cuadro-gris"></span>Avisos leídos</div>
+      </div>
+      <div style="text-align:center;">
+        <button onclick="this.parentElement.parentElement.style.opacity='0.6'" style="padding:3px 10px; font-size:12px; cursor:pointer;">No volver a mostrar</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ================= FILTRO 3: MENÚ ALUMNOS Y SUBMENÚS ================= */
+function abrirMenuAlumnos() {
+  carpetaActual = null;
+  subtemaActual = null;
+  renderizarMenuAlumnos();
+}
+
+function abrirCarpeta(nombreCarpeta) {
+  carpetaActual = nombreCarpeta;
+  subtemaActual = null;
+  renderizarMenuAlumnos();
+}
+
+function cambiarCarreraSelect(val) {
+  carreraActual = val;
+}
+
+function renderizarMenuAlumnos() {
+  let cuerpoMenu = '';
+  if (carpetaActual === null) {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-item-carpeta" onclick="abrirCarpeta('academica')"><span class="triangulo-negro">&#9658;</span> ACADÉMICA</div>
+      <div class="menu-item-carpeta" onclick="abrirCarpeta('curricula')"><span class="triangulo-negro">&#9658;</span> CURRICULA</div>
+      <div class="menu-item-carpeta" onclick="abrirCarpeta('prerregistro')"><span class="triangulo-negro">&#9658;</span> PRERREGISTRO</div>
+      <div class="menu-item-carpeta" onclick="abrirCarpeta('registro')"><span class="triangulo-negro">&#9658;</span> REGISTRO</div>
+      <div class="menu-item-carpeta" onclick="abrirCarpeta('servicios')"><span class="triangulo-negro">&#9658;</span> SERVICIOS</div>
+      <div class="menu-item-carpeta" onclick="abrirCarpeta('sobresaliente')"><span class="triangulo-negro">&#9658;</span> SOBRESALIENTE</div>
+      <ul class="menu-directos">
+        <li onclick="vistaEnConstruccion('Cambio Nip')"><span class="triangulo-verde">&#9658;</span> Cambio Nip</li>
+        <li onclick="vistaEnConstruccion('Correo Google')"><span class="triangulo-verde">&#9658;</span> Correo Google</li>
+        <li onclick="vistaEnConstruccion('Correo Office365')"><span class="triangulo-verde">&#9658;</span> Correo Office365</li>
+        <li onclick="vistaEnConstruccion('Oferta Académica')"><span class="triangulo-verde">&#9658;</span> Oferta</li>
+        <li onclick="vistaEnConstruccion('Orden De Pago')"><span class="triangulo-verde">&#9658;</span> Orden De Pago</li>
+        <li onclick="vistaEnConstruccion('Orden De Pago Cive')"><span class="triangulo-verde">&#9658;</span> Orden De Pago Cive</li>
+      </ul>
+    `;
+  } else if (carpetaActual === 'academica') {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-carpeta-abierta-titulo" onclick="abrirMenuAlumnos()"><span class="triangulo-negro">&#9660;</span>ACADÉMICA</div>
+      <ul class="menu-sublista">
+        <li id="sub-boleta" onclick="pedirSeleccionCarrera('boleta')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Boleta</span></li>
+        <li id="sub-constancia" onclick="pedirSeleccionCarrera('constancia')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Constancia</span></li>
+        <li id="sub-creditos" onclick="pedirSeleccionCarrera('creditos')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Créditos</span></li>
+        <li id="sub-ficha" onclick="pedirSeleccionCarrera('ficha')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Ficha</span></li>
+        <li id="sub-ingreso" onclick="mostrarIngreso()"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Ingreso</span></li>
+        <li id="sub-kardex" onclick="mostrarKardex()"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Kardex</span></li>
+        <li id="sub-promedio" onclick="mostrarPromedio()"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Promedio</span></li>
+      </ul>
+    `;
+  } else if (carpetaActual === 'curricula') {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-carpeta-abierta-titulo" onclick="abrirMenuAlumnos()"><span class="triangulo-negro">&#9660;</span>CURRICULA</div>
+      <ul class="menu-sublista">
+        <li onclick="vistaEnConstruccion('Catálogo de Materia')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Catalogo Materia</span></li>
+        <li onclick="vistaEnConstruccion('Detalle de Materia')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Detalle Materia</span></li>
+      </ul>
+    `;
+  } else if (carpetaActual === 'prerregistro') {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-carpeta-abierta-titulo" onclick="abrirMenuAlumnos()"><span class="triangulo-negro">&#9660;</span>PRERREGISTRO</div>
+      <ul class="menu-sublista">
+        <li onclick="vistaEnConstruccion('Prerregistro Por Sección')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Por Sección</span></li>
+        <li onclick="vistaEnConstruccion('Prerregistro Por Turno')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Por Turno</span></li>
+      </ul>
+    `;
+  } else if (carpetaActual === 'registro') {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-carpeta-abierta-titulo" onclick="abrirMenuAlumnos()"><span class="triangulo-negro">&#9660;</span>REGISTRO</div>
+      <ul class="menu-sublista">
+        <li onclick="vistaEnConstruccion('Agenda de Registro')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Agenda</span></li>
+        <li onclick="vistaEnConstruccion('Lista de Materias Registradas')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Lista</span></li>
+        <li onclick="vistaEnConstruccion('Lista De Espera De Ciclo De Verano')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Lista De Espera De Ciclo De Verano</span></li>
+        <li onclick="vistaEnConstruccion('Proyección Académica')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Proyección</span></li>
+        <li onclick="vistaEnConstruccion('Registro de Materias')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Registro</span></li>
+        <li onclick="vistaEnConstruccion('Registro Cive')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Registro Cive</span></li>
+        <li onclick="vistaEnConstruccion('Registro Movilidad')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Registro Movilidad</span></li>
+      </ul>
+    `;
+  } else if (carpetaActual === 'servicios') {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-carpeta-abierta-titulo" onclick="abrirMenuAlumnos()"><span class="triangulo-negro">&#9660;</span>SERVICIOS</div>
+      <ul class="menu-sublista">
+        <li onclick="mostrarAvisos()"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Encuestas</span></li>
+      </ul>
+    `;
+  } else if (carpetaActual === 'sobresaliente') {
+    cuerpoMenu = `
+      <div class="menu-alumnos-titulo" onclick="abrirMenuAlumnos()">ALUMNOS</div>
+      <div class="menu-carpeta-abierta-titulo" onclick="abrirMenuAlumnos()"><span class="triangulo-negro">&#9660;</span>SOBRESALIENTE</div>
+      <ul class="menu-sublista">
+        <li onclick="vistaEnConstruccion('Captura Reporte De Actividades')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Captura Reporte De Actividades</span></li>
+        <li onclick="vistaEnConstruccion('Registro De Cuenta Bancaria')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Registro De Cuenta Bancaria</span></li>
+        <li onclick="vistaEnConstruccion('Registro De Solicitud Saeees')"><span class="triangulo-verde">&#9658;</span><span class="texto-link">Registro De Solicitud Saeees</span></li>
+      </ul>
+    `;
+  }
+
+  document.getElementById('menu-lateral').innerHTML = `
+    <div class="menu-top">
+      ${cuerpoMenu}
+      <div class="carrera">
+        Carrera:
+        <select id="select-carrera" onchange="cambiarCarreraSelect(this.value)">
+          <option value="BGC-2021-B" ${carreraActual === 'BGC-2021-B' ? 'selected' : ''}>BGC-2021-B</option>
+          <option value="INAN-2024-B" ${carreraActual === 'INAN-2024-B' ? 'selected' : ''}>INAN-2024-B</option>
+        </select>
+      </div>
+    </div>
+    <div class="footer-menu">
+      <span onclick="irAModulos()">INICIO</span> | <span onclick="cerrarSesion()">SALIR</span>
+    </div>
+  `;
+
+  if (subtemaActual) {
+    const el = document.getElementById('sub-' + subtemaActual);
+    if (el) el.classList.add('activo-item');
+  }
+}
+
+function marcarSubtema(nombre) {
+  subtemaActual = nombre;
+  renderizarMenuAlumnos();
+}
+
+function footerPaginaHTML() {
+  return `
+    <div class="footer-pagina">
+      <div class="udg">(c) 2002 Universidad de Guadalajara</div>
+      <div class="fecha">Diciembre 10 de 2026, 11:49 PM</div>
+    </div>
+  `;
+}
+
+function vistaEnConstruccion(titulo) {
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-pagina">${titulo}</h1>
+    <p class="subtitulo-azul">Módulo disponible en periodo oficial de trámites del calendario 2026B.</p>
+    ${datosEstudianteHTML()}
+    ${footerPaginaHTML()}
+  `;
+}
+
+/* ================= FILTRO 4: SELECCIÓN DE CARRERA ================= */
+function pedirSeleccionCarrera(destino) {
+  carreraActual = 'BGC-2021-B';
+  marcarSubtema(destino);
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-alumnos">ALUMNOS</h1>
+    <div class="aviso-carrera">
+      <div class="icono-campana">&#128276;</div>
+      <div>El alumno tiene mas de una carrera registrada. Selecciona la carrera con la que vas a trabajar.</div>
+    </div>
+    <table class="tabla">
+      <tr class="titulo-tabla">
+        <td colspan="9">221661422 - OMAR AXAYACATL VENEGAS CALDERON</td>
+      </tr>
+      <tr>
+        <th>No.</th>
+        <th>CARRERA</th>
+        <th>ORIENTACION</th>
+        <th>CICLO DE ADMISION</th>
+        <th>CICLO EFECTIVO</th>
+        <th>CENTRO</th>
+        <th>SEDE</th>
+        <th>ESTATUS</th>
+        <th></th>
+      </tr>
+      <tr>
+        <td class="campo-valor">1</td>
+        <td class="campo-valor">BGC - BACHILLERATO GENERAL POR COMPETENCIAS</td>
+        <td class="campo-valor">- TODAS</td>
+        <td class="campo-valor">2021-B</td>
+        <td class="campo-valor">2024-A</td>
+        <td class="campo-valor">SEMS</td>
+        <td class="campo-valor">RSALT - ESCUELA PREPARATORIA REGIONAL DE EL SALTO (045)</td>
+        <td class="campo-valor">EG</td>
+        <td style="text-align:center;">
+          <button class="btn-siiau" onclick="alert('Por ahora selecciona la opción 2: INAN - INGENIERIA EN NANOTECNOLOGIA')">SELECCIONAR</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="campo-valor">2</td>
+        <td class="campo-valor">INAN - INGENIERIA EN NANOTECNOLOGIA</td>
+        <td class="campo-valor">- TODAS</td>
+        <td class="campo-valor">2024-B</td>
+        <td class="campo-valor">2026-B</td>
+        <td class="campo-valor">CUTONALA</td>
+        <td class="campo-valor">CUTON - C. U. DE TONALA (Z00)</td>
+        <td class="campo-valor">AC</td>
+        <td style="text-align:center;">
+          <button class="btn-siiau" onclick="abrirDestino('${destino}')">SELECCIONAR</button>
+        </td>
+      </tr>
+    </table>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function abrirDestino(destino) {
+  carreraActual = 'INAN-2024-B';
+  renderizarMenuAlumnos();
+  if (destino === 'boleta') mostrarBoleta();
+  else if (destino === 'creditos') mostrarCreditos();
+  else if (destino === 'constancia') mostrarConstancia();
+  else if (destino === 'ficha') mostrarFicha();
+}
+
+function datosEstudianteHTML() {
+  return `
+    <table class="tabla">
+      <tr class="titulo-tabla">
+        <td colspan="8">DATOS DEL ESTUDIANTE</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Código:</td>
+        <td class="campo-valor">221661422</td>
+        <td class="campo-label">Nombre:</td>
+        <td class="campo-valor" colspan="5">OMAR AXAYACATL VENEGAS CALDERON</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Situación:</td>
+        <td class="campo-valor">ACTIVO</td>
+        <td class="campo-label">Nivel:</td>
+        <td class="campo-valor">LICENCIATURA</td>
+        <td class="campo-label">Admisión:</td>
+        <td class="campo-valor">2024B</td>
+        <td class="campo-label">Último ciclo:</td>
+        <td class="campo-valor">2026B</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Carrera:</td>
+        <td class="campo-valor" colspan="7">INGENIERIA EN NANOTECNOLOGIA (INAN)</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Centro:</td>
+        <td class="campo-valor" colspan="7">CENTRO UNIVERSITARIO DE TONALA</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Sede:</td>
+        <td class="campo-valor" colspan="7">C. U. DE TONALA</td>
+      </tr>
+    </table>
+  `;
+}
+
+/* ================= VISTAS DE ACADÉMICA ================= */
+function mostrarBoleta() {
+  marcarSubtema('boleta');
+  document.getElementById('contenido').innerHTML = `
+    <h1 style="color:#000; font-size:24px; margin:0 0 10px 0;">Boleta de calificaciones</h1>
+    <p style="color:#000; font-size: 13px; line-height:1.4; margin-bottom:15px;">
+      La información presentada corresponde al ciclo escolar <b>2026B</b> y tiene carácter informativo sujeto a validación por la coordinación académica. Si en la columna de KÁRDEX se indica <b>SI</b>, la calificación ya está asentada en tu historial.
+    </p>
+    ${datosEstudianteHTML()}
+    <table class="tabla" style="margin-top:2px;">
+      <tr>
+        <th>NRC</th>
+        <th>CLAVE</th>
+        <th>MATERIA</th>
+        <th>ORDINARIO</th>
+        <th>KARDEX</th>
+        <th>EXTRAORDINARIO</th>
+        <th>KARDEX</th>
+      </tr>
+      <tr>
+        <td class="link-siiau">183263</td>
+        <td class="link-siiau">IH175</td>
+        <td class="campo-valor">METODOS NUMERICOS</td>
+        <td class="campo-valor">100 - CIEN</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+      <tr>
+        <td class="link-siiau">183377</td>
+        <td class="link-siiau">IH176</td>
+        <td class="campo-valor">FISICOQUIMICA</td>
+        <td class="campo-valor">82 - OCHENTA Y DOS</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+      <tr>
+        <td class="link-siiau">183267</td>
+        <td class="link-siiau">IH177</td>
+        <td class="campo-valor">FISICA DEL ESTADO SOLIDO</td>
+        <td class="campo-valor">86 - OCHENTA Y SEIS</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+      <tr>
+        <td class="link-siiau">183400</td>
+        <td class="link-siiau">IH178</td>
+        <td class="campo-valor">SIMULACION MOLECULAR</td>
+        <td class="campo-valor">98 - NOVENTA Y OCHO</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+      <tr>
+        <td class="link-siiau">183401</td>
+        <td class="link-siiau">IH179</td>
+        <td class="campo-valor">METODOS DE CARACTERIZACION QUIMICA</td>
+        <td class="campo-valor">98 - NOVENTA Y OCHO</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+      <tr>
+        <td class="link-siiau">183402</td>
+        <td class="link-siiau">IH180</td>
+        <td class="campo-valor">ADMINISTRACION I</td>
+        <td class="campo-valor">100 - CIEN</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+      <tr>
+        <td class="link-siiau">183403</td>
+        <td class="link-siiau">IH181</td>
+        <td class="campo-valor">SINTESIS DE NANOMATERIALES</td>
+        <td class="campo-valor">96 - NOVENTA Y SEIS</td>
+        <td class="campo-valor">SI</td>
+        <td class="reprobada">-</td>
+        <td class="campo-valor">NO</td>
+      </tr>
+    </table>
+    <div style="margin-top: 12px; font-size:12px; color:#000; line-height:1.4;">
+      <b>NOTA:</b><br>
+      Un indicador <b>"SI"</b> en la columna de <i>KÁRDEX</i> confirma que la nota ya se encuentra registrada en el historial; un <b>"NO"</b> indica que aún es una calificación preliminar.
+    </div>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function mostrarConstancia() {
+  marcarSubtema('constancia');
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-pagina">Constancia de estudios</h1>
+    <p class="subtitulo-azul">Solicitud de constancia académica para el ciclo 2026B.</p>
+    ${datosEstudianteHTML()}
+    <br>
+    <table class="tabla">
+      <tr class="titulo-tabla"><td colspan="2">TRÁMITE DE CONSTANCIA</td></tr>
+      <tr>
+        <td class="campo-label" style="width:30%;">Tipo de constancia:</td>
+        <td class="campo-valor">CONSTANCIA DE ESTUDIOS CON CALIFICACIONES Y PROMEDIO</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Estatus académico:</td>
+        <td class="campo-valor">ALUMNO REGULAR ACTIVO - CICLO 2026B</td>
+      </tr>
+    </table>
+    <div style="margin-top:15px;">
+      <button class="btn-siiau" onclick="window.print()">Generar Constancia</button>
+    </div>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function mostrarCreditos() {
+  marcarSubtema('creditos');
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-pagina">Créditos del estudiante</h1>
+    <p class="subtitulo-azul">
+      Los créditos son obtenidos sólo de aquellas materias aprobadas
+    </p>
+    ${datosEstudianteHTML()}
+    <table class="promedio">
+      <tr>
+        <td class="titulo">Créditos</td>
+        <td class="valor">215</td>
+      </tr>
+      <tr>
+        <td class="titulo">Créditos mínimos requeridos</td>
+        <td class="valor">406</td>
+      </tr>
+      <tr>
+        <td class="titulo">Créditos máximos requeridos</td>
+        <td class="valor"></td>
+      </tr>
+      <tr>
+        <td class="titulo">Porcentaje de créditos</td>
+        <td class="valor">52.96 %</td>
+      </tr>
+      <tr>
+        <td class="titulo">Promedio</td>
+        <td class="valor">90.09</td>
+      </tr>
+    </table>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function mostrarFicha() {
+  marcarSubtema('ficha');
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-pagina">Ficha técnica del alumno</h1>
+    <p class="subtitulo-azul">Información general del expediente escolar.</p>
+    ${datosEstudianteHTML()}
+    <br>
+    <table class="tabla">
+      <tr class="titulo-tabla"><td colspan="4">DATOS GENERALES Y DE CONTACTO</td></tr>
+      <tr>
+        <td class="campo-label">Plan de estudios:</td>
+        <td class="campo-valor">INAN-2024-B</td>
+        <td class="campo-label">Calendario de ingreso:</td>
+        <td class="campo-valor">2024B</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Correo institucional:</td>
+        <td class="campo-valor">omar.venegas1422@alumnos.udg.mx</td>
+        <td class="campo-label">Modalidad:</td>
+        <td class="campo-valor">ESCOLARIZADA</td>
+      </tr>
+    </table>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function mostrarKardex() {
+  carreraActual = 'INAN-2024-B';
+  marcarSubtema('kardex');
+  document.getElementById('contenido').innerHTML = `
+    <div class="titulo-kardex">
+      <h1 class="titulo-pagina" style="margin:0; font-size:28px;">Kardex del estudiante</h1>
+    </div>
+    ${datosEstudianteHTML()}
+    <table class="tabla" style="margin-top:4px;">
+      <tr>
+        <td class="campo-valor" style="border:none; padding-left:0;" rowspan="2">
+          Nota: Este documento es informativo y no es válido como una certificación, constancia o comprobante de estudios.
+        </td>
+        <td class="campo-label">Promedio:</td>
+        <td class="campo-valor">90.09</td>
+        <td class="campo-label">Créditos:</td>
+        <td class="campo-valor">215</td>
+      </tr>
+      <tr>
+        <td class="campo-label">Fecha:</td>
+        <td class="campo-valor" colspan="3">Diciembre 10 de 2026</td>
+      </tr>
+    </table>
+    <br>
+    <!-- CALENDARIO 24 B -->
+    <table class="tabla">
+      <tr class="titulo-tabla"><td colspan="8">Calendario 24 B</td></tr>
+      <tr>
+        <th>CRN</th><th>Clave</th><th>Nombre de la materia</th><th>Calificación</th><th>Tipo</th><th style="text-align:right;">NC</th><th style="text-align:right;">HC</th><th>Fecha</th>
+      </tr>
+      <tr><td class="link-siiau">213409</td><td class="link-siiau">V2455</td><td class="aprobada">ANALISIS DE PROBLEMAS GLOBALES DEL SIGLO XXI</td><td class="aprobada">AC (ACREDITADO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">0</td><td class="num-der">80</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">160409</td><td class="link-siiau">IG735</td><td class="aprobada">DESARROLLO DE COMPETENCIAS DIGITALES</td><td class="aprobada">95 (NOVENTA Y CINCO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">179995</td><td class="link-siiau">IG733</td><td class="aprobada">FILOSOFIA DE LA CIENCIA</td><td class="aprobada">98 (NOVENTA Y OCHO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">171692</td><td class="link-siiau">IG741</td><td class="aprobada">INTRODUCCION A LA NANOTECNOLOGIA</td><td class="aprobada">100 (CIEN)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">171706</td><td class="link-siiau">ID936</td><td class="aprobada">MECANICA</td><td class="aprobada">93 (NOVENTA Y TRES)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">166592</td><td class="link-siiau">IG738</td><td class="aprobada">PRECALCULO</td><td class="aprobada">83 (OCHENTA Y TRES)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">162021</td><td class="link-siiau">IG734</td><td class="aprobada">QUIMICA GENERAL I</td><td class="aprobada">100 (CIEN)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">9</td><td class="num-der">80</td><td class="aprobada">07/DIC/2024</td></tr>
+      <tr><td class="link-siiau">39841</td><td class="link-siiau">13828</td><td class="aprobada">SOCIEDAD Y CULTURA AMBIENTAL</td><td class="aprobada">100 (CIEN)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">07/DIC/2024</td></tr>
+    </table>
+    <!-- CALENDARIO 25 A -->
+    <table class="tabla" style="margin-top:6px;">
+      <tr class="titulo-tabla"><td colspan="8">Calendario 25 A</td></tr>
+      <tr>
+        <th>CRN</th><th>Clave</th><th>Nombre de la materia</th><th>Calificación</th><th>Tipo</th><th style="text-align:right;">NC</th><th style="text-align:right;">HC</th><th>Fecha</th>
+      </tr>
+      <tr><td class="link-siiau">167233</td><td class="link-siiau">IH162</td><td class="aprobada">CALCULO DIFERENCIAL E INTEGRAL</td><td class="aprobada">74 (SETENTA Y CUATRO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">23/MAY/2025</td></tr>
+      <tr><td class="link-siiau">163594</td><td class="link-siiau">IH174</td><td class="aprobada">HERRAMIENTAS COMPUTACIONALES</td><td class="aprobada">94 (NOVENTA Y CUATRO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">23/MAY/2025</td></tr>
+      <tr><td class="link-siiau">163588</td><td class="link-siiau">IH046</td><td class="aprobada">METODOLOGIA Y PRACTICA DE LA INVESTIGACION</td><td class="aprobada">95 (NOVENTA Y CINCO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">9</td><td class="num-der">100</td><td class="aprobada">23/MAY/2025</td></tr>
+      <tr><td class="link-siiau">171726</td><td class="link-siiau">IC572</td><td class="aprobada">PROBABILIDAD Y ESTADISTICA</td><td class="reprobada">SD (SIN DERECHO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">0</td><td class="num-der">60</td><td class="aprobada">23/MAY/2025</td></tr>
+      <tr><td></td><td></td><td></td><td class="reprobada">SD (SIN DERECHO)</td><td class="aprobada">EXTRAORDINARIO (E)</td><td class="num-der">0</td><td class="num-der">60</td><td class="aprobada">28/MAY/2025</td></tr>
+      <tr><td class="link-siiau">171745</td><td class="link-siiau">IH171</td><td class="aprobada">QUIMICA INORGANICA</td><td class="aprobada">97 (NOVENTA Y SIETE)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">9</td><td class="num-der">80</td><td class="aprobada">23/MAY/2025</td></tr>
+    </table>
+    <!-- CALENDARIO 25 B -->
+    <table class="tabla" style="margin-top:6px;">
+      <tr class="titulo-tabla"><td colspan="8">Calendario 25 B</td></tr>
+      <tr>
+        <th>CRN</th><th>Clave</th><th>Nombre de la materia</th><th>Calificación</th><th>Tipo</th><th style="text-align:right;">NC</th><th style="text-align:right;">HC</th><th>Fecha</th>
+      </tr>
+      <tr><td class="link-siiau">172505</td><td class="link-siiau">IB056</td><td class="aprobada">ALGEBRA LINEAL</td><td class="aprobada">73 (SETENTA Y TRES)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">09/DIC/2025</td></tr>
+      <tr><td class="link-siiau">171660</td><td class="link-siiau">IH172</td><td class="aprobada">CIRCUITOS ELECTRICOS</td><td class="aprobada">71 (SETENTA Y UNO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">11</td><td class="num-der">100</td><td class="aprobada">09/DIC/2025</td></tr>
+      <tr><td class="link-siiau">172510</td><td class="link-siiau">IH163</td><td class="aprobada">ECUACIONES DIFERENCIALES</td><td class="aprobada">92 (NOVENTA Y DOS)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">09/DIC/2025</td></tr>
+      <tr><td class="link-siiau">171680</td><td class="link-siiau">IH164</td><td class="aprobada">ELECTROMAGNETISMO PARA INGENIERIA</td><td class="aprobada">64 (SESENTA Y CUATRO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">09/DIC/2025</td></tr>
+      <tr><td class="link-siiau">172675</td><td class="link-siiau">IH169</td><td class="aprobada">OPTICA</td><td class="aprobada">60 (SESENTA)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">09/DIC/2025</td></tr>
+      <tr><td class="link-siiau">171727</td><td class="link-siiau">IC572</td><td class="aprobada">PROBABILIDAD Y ESTADISTICA</td><td class="aprobada">75 (SETENTA Y CINCO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">09/DIC/2025</td></tr>
+      <tr><td class="link-siiau">171749</td><td class="link-siiau">IH170</td><td class="aprobada">QUIMICA ORGANICA I</td><td class="aprobada">93 (NOVENTA Y TRES)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">11</td><td class="num-der">100</td><td class="aprobada">09/DIC/2025</td></tr>
+    </table>
+    <!-- CALENDARIO 26 A -->
+    <table class="tabla" style="margin-top:6px;">
+      <tr class="titulo-tabla"><td colspan="8">Calendario 26 A</td></tr>
+      <tr>
+        <th>CRN</th><th>Clave</th><th>Nombre de la materia</th><th>Calificación</th><th>Tipo</th><th style="text-align:right;">NC</th><th style="text-align:right;">HC</th><th>Fecha</th>
+      </tr>
+      <tr><td class="link-siiau">178370</td><td class="link-siiau">IH179</td><td class="aprobada">BIOMOLECULAS I</td><td class="aprobada">74 (SETENTA Y CUATRO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">29/MAY/2026</td></tr>
+      <tr><td class="link-siiau">172615</td><td class="link-siiau">IH048</td><td class="aprobada">ELECTRONICA DIGITAL</td><td class="reprobada">53 (CINCUENTA Y TRES)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">0</td><td class="num-der">60</td><td class="aprobada">29/MAY/2026</td></tr>
+      <tr><td></td><td></td><td></td><td class="aprobada">90 (NOVENTA)</td><td class="aprobada">EXTRAORDINARIO (E)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">03/JUN/2026</td></tr>
+      <tr><td class="link-siiau">179679</td><td class="link-siiau">IH165</td><td class="aprobada">METODOS NUMERICOS</td><td class="reprobada">SD (SIN DERECHO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">0</td><td class="num-der">80</td><td class="aprobada">29/MAY/2026</td></tr>
+      <tr><td></td><td></td><td></td><td class="reprobada">SD (SIN DERECHO)</td><td class="aprobada">EXTRAORDINARIO (E)</td><td class="num-der">0</td><td class="num-der">80</td><td class="aprobada">03/JUN/2026</td></tr>
+      <tr><td class="link-siiau">171573</td><td class="link-siiau">F0092</td><td class="aprobada">PROGRAMACION ESTRUCTURADA</td><td class="aprobada">83 (OCHENTA Y TRES)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">29/MAY/2026</td></tr>
+    </table>
+    <!-- CALENDARIO 26 B -->
+    <table class="tabla" style="margin-top:6px;">
+      <tr class="titulo-tabla"><td colspan="8">Calendario 26 B</td></tr>
+      <tr>
+        <th>CRN</th><th>Clave</th><th>Nombre de la materia</th><th>Calificación</th><th>Tipo</th><th style="text-align:right;">NC</th><th style="text-align:right;">HC</th><th>Fecha</th>
+      </tr>
+      <tr><td class="link-siiau">183263</td><td class="link-siiau">IH175</td><td class="aprobada">METODOS NUMERICOS</td><td class="aprobada">100 (CIEN)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">10/DIC/2026</td></tr>
+      <tr><td class="link-siiau">183377</td><td class="link-siiau">IH176</td><td class="aprobada">FISICOQUIMICA</td><td class="aprobada">82 (OCHENTA Y DOS)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">10/DIC/2026</td></tr>
+      <tr><td class="link-siiau">183267</td><td class="link-siiau">IH177</td><td class="aprobada">FISICA DEL ESTADO SOLIDO</td><td class="aprobada">86 (OCHENTA Y SEIS)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">10/DIC/2026</td></tr>
+      <tr><td class="link-siiau">183400</td><td class="link-siiau">IH178</td><td class="aprobada">SIMULACION MOLECULAR</td><td class="aprobada">98 (NOVENTA Y OCHO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">10/DIC/2026</td></tr>
+      <tr><td class="link-siiau">183401</td><td class="link-siiau">IH179</td><td class="aprobada">METODOS DE CARACTERIZACION QUIMICA</td><td class="aprobada">98 (NOVENTA Y OCHO)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">10/DIC/2026</td></tr>
+      <tr><td class="link-siiau">183402</td><td class="link-siiau">IH180</td><td class="aprobada">ADMINISTRACION I</td><td class="aprobada">100 (CIEN)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">6</td><td class="num-der">60</td><td class="aprobada">10/DIC/2026</td></tr>
+      <tr><td class="link-siiau">183403</td><td class="link-siiau">IH181</td><td class="aprobada">SINTESIS DE NANOMATERIALES</td><td class="aprobada">96 (NOVENTA Y SEIS)</td><td class="aprobada">ORDINARIO (OE)</td><td class="num-der">8</td><td class="num-der">80</td><td class="aprobada">10/DIC/2026</td></tr>
+    </table>
+    <br>
+    <!-- RESUMEN DE CRÉDITOS POR ÁREA -->
+    <table class="tabla">
+      <tr class="titulo-tabla">
+        <td colspan="4">Resumen de créditos del alumno por área de estudios</td>
+      </tr>
+      <tr>
+        <td class="campo-label" style="width:45%;">CREDITOS REQUERIDOS DEL PROGRAMA</td>
+        <td class="num-der" style="width:15%;">406</td>
+        <td class="campo-label" rowspan="2" style="width:25%;">CREDITOS FALTANTES</td>
+        <td class="num-der" rowspan="2" style="width:15%;">191</td>
+      </tr>
+      <tr>
+        <td class="campo-label">CREDITOS ADQUIRIDOS TOTALES</td>
+        <td class="num-der">215</td>
+      </tr>
+      <tr class="titulo-tabla">
+        <td>Area</td>
+        <td style="text-align:right;">Requeridos</td>
+        <td style="text-align:right;">Adquiridos</td>
+        <td style="text-align:right;">Diferencia</td>
+      </tr>
+      <tr>
+        <td class="campo-label">BASICA PARTICULAR OBLIGATORIA</td>
+        <td class="num-der">132</td>
+        <td class="num-der">99</td>
+        <td class="num-der">33</td>
+      </tr>
+      <tr>
+        <td class="campo-label">ESPECIALIZANTE OBLIGATORIA</td>
+        <td class="num-der">34</td>
+        <td class="num-der">16</td>
+        <td class="num-der">18</td>
+      </tr>
+      <tr>
+        <td class="campo-label">ESPECIALIZANTE SELECTIVA</td>
+        <td class="num-der">56</td>
+        <td class="num-der">0</td>
+        <td class="num-der">56</td>
+      </tr>
+      <tr>
+        <td class="campo-label">FORMACION BASICA COMUN</td>
+        <td class="num-der">160</td>
+        <td class="num-der">100</td>
+        <td class="num-der">60</td>
+      </tr>
+      <tr>
+        <td class="campo-label">OPTATIVA ABIERTA</td>
+        <td class="num-der">24</td>
+        <td class="num-der">0</td>
+        <td class="num-der">24</td>
+      </tr>
+      <tr>
+        <td style="background:#0073a8; color:white; font-weight:bold;">SE EMITIRA UN CERTIFICADO:</td>
+        <td style="text-align:center; font-weight:bold; font-size: 14px;">PARCIAL</td>
+        <td colspan="2"></td>
+      </tr>
+    </table>
+    <p class="nota">
+      Nota: Este documento es informativo y no es válido como una certificación, constancia o comprobante de estudios.
+    </p>
+    <div style="text-align:center; margin:15px 0;">
+      <button class="btn-siiau" onclick="window.print()">Imprimir Kardex</button>
+    </div>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function mostrarPromedio() {
+  carreraActual = 'INAN-2024-B';
+  marcarSubtema('promedio');
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-pagina">Promedio del estudiante</h1>
+    <p class="subtitulo-azul">
+      El promedio es solo de aquellas materias acreditadas
+    </p>
+    ${datosEstudianteHTML()}
+    <table class="promedio-unico">
+      <tr>
+        <td class="titulo">PROMEDIO</td>
+      </tr>
+      <tr>
+        <td class="valor">90.09</td>
+      </tr>
+    </table>
+    ${footerPaginaHTML()}
+  `;
+}
+
+function mostrarIngreso() {
+  carreraActual = 'INAN-2024-B';
+  marcarSubtema('ingreso');
+  document.getElementById('contenido').innerHTML = `
+    <h1 class="titulo-pagina">ALUMNOS</h1>
+    <table class="tabla">
+      <tr class="titulo-tabla">
+        <td colspan="8">
+          221661422 - OMAR AXAYACATL VENEGAS CALDERON
+        </td>
+      </tr>
+      <tr>
+        <th>No.</th>
+        <th>CARRERA</th>
+        <th>CICLO ADMISIÓN</th>
+        <th>CICLO EFECTIVO</th>
+        <th>CENTRO</th>
+        <th>SEDE</th>
+        <th>ESTATUS</th>
+        <th></th>
+      </tr>
+      <tr>
+        <td class="campo-valor">1</td>
+        <td class="campo-valor">BGC - BACHILLERATO GENERAL POR COMPETENCIAS</td>
+        <td class="campo-valor">2021-B</td>
+        <td class="campo-valor">2024-A</td>
+        <td class="campo-valor">SEMS</td>
+        <td class="campo-valor">EL SALTO</td>
+        <td class="campo-valor">EG</td>
+        <td><button class="btn-siiau">SELECCIONAR</button></td>
+      </tr>
+      <tr>
+        <td class="campo-valor">2</td>
+        <td class="campo-valor">INAN - INGENIERÍA EN NANOTECNOLOGÍA</td>
+        <td class="campo-valor">2024-B</td>
+        <td class="campo-valor">2026-B</td>
+        <td class="campo-valor">CUTONALÁ</td>
+        <td class="campo-valor">C.U. TONALÁ</td>
+        <td class="campo-valor">AC</td>
+        <td><button class="btn-siiau">SELECCIONAR</button></td>
+      </tr>
+    </table>
+    ${footerPaginaHTML()}
+  `;
+}
+</script>
+</body>
+</html>
